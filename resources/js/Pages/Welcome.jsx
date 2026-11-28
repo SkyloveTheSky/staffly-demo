@@ -6,7 +6,7 @@ import { useT } from "@/i18n";
 
 export default function Welcome({ auth }) {
     const t = useT();
-    const { company } = usePage().props;
+    const { company, demo } = usePage().props;
     const companyName = company?.name || t("welcome.companyFallback");
 
     return (
@@ -35,6 +35,14 @@ export default function Welcome({ auth }) {
                             <Link href={route("login")} style={styles.secondary}>
                                 {t("welcome.employeeSpace")}
                             </Link>
+                            {demo?.enabled && (
+                                <Link
+                                    href={route("register")}
+                                    style={styles.secondary}
+                                >
+                                    {t("welcome.demoRegistration")}
+                                </Link>
+                            )}
                         </>
                     )}
                 </div>

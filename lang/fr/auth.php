@@ -12,4 +12,6 @@ return [
     'admin_password_required' => 'Le mot de passe est obligatoire.',
     'admin_password_min' => 'Le mot de passe doit contenir au moins 6 caractères.',
     'admin_failed' => 'E-mail ou mot de passe incorrect.',
+    'demo_email_exists' => 'Cette adresse e-mail est déjà utilisée ou fait l’objet d’une demande.',
+    'demo_registration_pending' => 'Votre demande a été envoyée. L’accès sera créé après validation.',
 ];

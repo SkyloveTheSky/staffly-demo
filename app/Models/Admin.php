@@ -31,6 +31,15 @@ class Admin extends Authenticatable
         $this->attributes['password_admin'] = Hash::make($value);
     }
 
+    public function setPasswordAdminHash(string $passwordHash): void
+    {
+        if (! Hash::isHashed($passwordHash)) {
+            throw new \InvalidArgumentException('The admin password must be a valid password hash.');
+        }
+
+        $this->attributes['password_admin'] = $passwordHash;
+    }
+
     public function checkPassword(string $password): bool
     {
         return Hash::check($password, $this->attributes['password_admin']);

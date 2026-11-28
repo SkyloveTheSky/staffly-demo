@@ -2,13 +2,14 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
+use App\Http\Controllers\Auth\DemoRegistrationController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
+use App\Http\Middleware\EnsureDemoModeEnabled;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -29,6 +30,25 @@ Route::middleware('guest')->group(function () {
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store');
 });
+
+Route::middleware(['guest', EnsureDemoModeEnabled::class])->group(function () {
+    Route::get('register', [DemoRegistrationController::class, 'create'])
+        ->name('register');
+
+    Route::post('register', [DemoRegistrationController::class, 'store'])
+        ->middleware('throttle:5,1');
+});
+
+Route::prefix('demo/registration')
+    ->name('demo.registration.')
+    ->middleware([EnsureDemoModeEnabled::class, 'signed', 'throttle:10,1'])
+    ->group(function () {
+        Route::get('/{registration}/{token}', [DemoRegistrationController::class, 'review'])
+            ->name('review');
+
+        Route::post('/{registration}/{token}', [DemoRegistrationController::class, 'decide'])
+            ->name('decide');
+    });
 
 Route::middleware('auth')->group(function () {
     Route::get('verify-email', EmailVerificationPromptController::class)

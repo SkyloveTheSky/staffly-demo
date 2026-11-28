@@ -4,11 +4,12 @@ import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useT } from '@/i18n';
 
 export default function Login({ status, canResetPassword }) {
     const t = useT();
+    const { demo } = usePage().props;
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
         password: '',
@@ -108,9 +109,17 @@ export default function Login({ status, canResetPassword }) {
             </form>
 
             <div className="mt-5 text-center">
+                {demo?.enabled && (
+                    <Link
+                        href={route('register')}
+                        className="block text-sm text-gray-600 underline hover:text-gray-900"
+                    >
+                        {t('auth.demoRegistrationLink')}
+                    </Link>
+                )}
                 <Link
                     href="/"
-                    className="text-sm text-gray-600 underline hover:text-gray-900"
+                    className="mt-2 inline-block text-sm text-gray-600 underline hover:text-gray-900"
                 >
                     {t('auth.backHome')}
                 </Link>

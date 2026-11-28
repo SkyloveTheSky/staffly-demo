@@ -12,4 +12,6 @@ return [
     'admin_password_required' => 'The password is required.',
     'admin_password_min' => 'The password must contain at least 6 characters.',
     'admin_failed' => 'Incorrect email or password.',
+    'demo_email_exists' => 'This email address is already in use or has a pending request.',
+    'demo_registration_pending' => 'Your request was sent. Access will be created after approval.',
 ];

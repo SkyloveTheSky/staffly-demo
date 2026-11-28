@@ -78,6 +78,10 @@ php artisan migrate --force
 
 Le projet ne fournit plus d’installateur web ni de script d’installation cPanel. Il ne crée pas automatiquement le fichier `.env`, les tables ou le premier compte administrateur. Provisionner le compte administrateur avec une procédure contrôlée avant d’ouvrir l’application aux utilisateurs; ne pas utiliser les comptes de démonstration en production.
 
+Pour activer les inscriptions de démonstration, définir `DEMO_MODE=true` et configurer `DEMO_REGISTRATION_RECIPIENT` (par défaut `hello@n-ovira.com`), puis appliquer les migrations. Les demandes d’accès administrateur ou employé restent en attente; le compte n’est créé qu’après approbation depuis le lien temporaire envoyé par e-mail. Les comptes de démonstration sont modifiables et doivent utiliser une base dédiée.
+
+En production, configurer également un transport e-mail opérationnel (`MAIL_MAILER`, hôte SMTP, identifiants et adresse d’expédition); le mode `log` de l’exemple ne livre pas de messages.
+
 4. Configurer le serveur web pour que la racine du site pointe vers le dossier `public/` du projet, et non vers sa racine. Le processus PHP doit pouvoir écrire dans `storage/` et `bootstrap/cache/`. Utiliser HTTPS en production.
 
 ### Exemple Apache

@@ -1,4 +1,4 @@
-import { useForm, Head, Link } from "@inertiajs/react";
+import { useForm, Head, Link, usePage } from "@inertiajs/react";
 import { colors } from "@/config/colors";
 import BrandMark from "@/Components/BrandMark";
 import SplitAuthLayout from "@/Layouts/SplitAuthLayout";
@@ -6,6 +6,7 @@ import { useT } from "@/i18n";
 
 export default function Login() {
     const t = useT();
+    const { demo } = usePage().props;
     const { data, setData, post, processing, errors } = useForm({
         email_admin: "",
         password_admin: "",
@@ -87,6 +88,11 @@ export default function Login() {
                         {processing ? t("auth.connecting") : t("auth.submit")}
                     </button>
                 </form>
+                {demo?.enabled && (
+                    <Link href={route("register")} style={styles.homeLink}>
+                        {t("auth.demoRegistrationLink")}
+                    </Link>
+                )}
                 <Link href="/" style={styles.homeLink}>
                     {t("auth.backHome")}
                 </Link>

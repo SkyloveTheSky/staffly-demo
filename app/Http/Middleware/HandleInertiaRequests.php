@@ -42,6 +42,9 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'demo' => [
+                'enabled' => (bool) config('demo.enabled'),
+            ],
             'company' => [
                 'name' => $settings?->company_name,
                 'logo_url' => $settings?->logo_path && Storage::disk('public')->exists($settings->logo_path)
